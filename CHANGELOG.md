@@ -5,6 +5,18 @@ seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+### Adicionado
+
+- Código de conduta (Contributor Covenant).
+
+### Alterado
+
+- O repositório passou a ser apresentado em inglês: o README principal está em inglês, com a
+  versão em português em `README.pt-BR.md`, e o CONTRIBUTING, o SECURITY e os formulários de
+  issue estão nos dois idiomas. A interface do macript continua em português.
+- As notas da página de Releases saem com cada item numa linha só.
+- As ações do GitHub foram atualizadas: checkout 7, upload-artifact 7 e attest 4.
+
 ## [1.0.1] - 2026-12-21
 
 ### Corrigido

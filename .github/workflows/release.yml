@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: A tag bate com a versão do script e do LEIA-ME
         run: |
           v="${GITHUB_REF_NAME#v}"
@@ -32,14 +32,37 @@ jobs:
           (cd dist && zip -q -r -X "macript-$v.zip" macript && cp "macript-$v.zip" macript.zip && sha256sum "macript-$v.zip" macript.zip > SHA256SUMS.txt)
           cat dist/SHA256SUMS.txt
       - name: Atestado de origem do pacote
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest@v4
         with:
           subject-path: dist/macript*.zip
+      # A seção da versão no CHANGELOG, com cada parágrafo e item numa linha só: na página de
+      # Releases, o GitHub mostra cada quebra de linha como quebra de verdade.
       - name: Notas da versão (do CHANGELOG)
         run: |
           v="${GITHUB_REF_NAME#v}"
-          awk -v v="$v" '$0 ~ "^## \\[" v "\\]" { on = 1; next } on && /^## \[/ { exit } on' CHANGELOG.md > dist/notas.md
-          printf '\n---\nConfira o pacote: `shasum -a 256 macript-%s.zip` deve dar o valor de SHA256SUMS.txt.\n' "$v" >> dist/notas.md
+          awk -v v="$v" '
+            function sai() { if (buf != "") print buf; buf = "" }
+            $0 ~ "^## \\[" v "\\]" { on = 1; next }
+            !on { next }
+            /^## / || /^\[[^]]+\]: / { exit }
+            /^[[:space:]]*(```|~~~)/ { sai(); print; cod = !cod; next }
+            cod { print; next }
+            /^[[:space:]]*$/ { sai(); if (saiu) vazio = 1; next }
+            {
+              if (vazio) { print ""; vazio = 0 }
+              saiu = 1
+              if (buf == "" || $0 ~ /^[[:space:]]*([-*+]|[0-9]+[.)])[[:space:]]/ || $0 ~ /^(#|>|\|)/ || buf ~ /^(#|\|)/) { sai(); buf = $0; next }
+              linha = $0; sub(/^[[:space:]]+/, "", linha); buf = buf " " linha
+            }
+            END { sai() }
+          ' CHANGELOG.md > dist/notas.md
+          test -s dist/notas.md || { echo "::error::CHANGELOG.md sem notas para $v"; exit 1; }
+          # shellcheck disable=SC2016 # as crases são literais: viram código na página da versão
+          {
+            printf '\n---\n\n'
+            printf 'Confira o pacote: `shasum -a 256 macript-%s.zip` deve dar o valor do `SHA256SUMS.txt`.\n' "$v"
+            printf 'Verify the download: `shasum -a 256 macript-%s.zip` should match `SHA256SUMS.txt`.\n' "$v"
+          } >> dist/notas.md
       - name: Release
         env:
           GH_TOKEN: ${{ github.token }}
