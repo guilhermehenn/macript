@@ -32,7 +32,7 @@ jobs:
           (cd dist && zip -q -r -X "macript-$v.zip" macript && cp "macript-$v.zip" macript.zip && sha256sum "macript-$v.zip" macript.zip > SHA256SUMS.txt)
           cat dist/SHA256SUMS.txt
       - name: Atestado de origem do pacote
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@v4
         with:
           subject-path: dist/macript*.zip
       - name: Notas da versão (do CHANGELOG)
