@@ -1,138 +1,164 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-readme-escuro.svg">
-  <img alt="macript · Manutenção do Mac em um clique" src="docs/assets/banner-readme-claro.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-readme-escuro-en.svg">
+  <img alt="macript · one-click Mac maintenance" src="docs/assets/banner-readme-claro-en.svg" width="100%">
 </picture>
 
 [![CI](https://github.com/guilhermehenn/macript/actions/workflows/ci.yml/badge.svg)](https://github.com/guilhermehenn/macript/actions/workflows/ci.yml)
-[![Versão](https://img.shields.io/github/v/release/guilhermehenn/macript?label=vers%C3%A3o&color=F5B83D)](https://github.com/guilhermehenn/macript/releases/latest)
-![macOS 12 ou mais novo](https://img.shields.io/badge/macOS-12%2B-14161A)
-[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-14161A)](LICENSE)
+[![Latest version](https://img.shields.io/github/v/release/guilhermehenn/macript?label=version&color=F5B83D)](https://github.com/guilhermehenn/macript/releases/latest)
+[![macOS 12 or later](https://img.shields.io/badge/macOS-12%2B-14161A)](#requirements)
+[![MIT license](https://img.shields.io/badge/license-MIT-14161A)](LICENSE)
 
-**macript** atualiza o macOS, os apps da App Store e os programas do Homebrew e limpa caches,
-logs e temporários antigos. É um arquivo só: dois cliques, a senha do Mac uma vez, e pode sair
-de perto.
+**English** · [Português](README.pt-BR.md)
 
-[Read in English](README.en.md)
+**macript** updates macOS, Mac App Store apps and Homebrew packages, and clears out old caches,
+logs and temporary files. It is a single file: double-click it, type your Mac password once and
+walk away. The interface is in Brazilian Portuguese.
 
-## O que ele faz
+[**Download macript**](https://github.com/guilhermehenn/macript/releases/latest/download/macript.zip) · [All versions](https://github.com/guilhermehenn/macript/releases) · [What changed (in Portuguese)](CHANGELOG.md)
 
-Sozinho e nesta ordem:
+## What it does
 
-1. **Atualizações da Apple que não reiniciam** — Safari, XProtect, Command Line Tools.
-2. **Homebrew** — `brew update` e `brew upgrade`, se o Homebrew estiver instalado. Apps
-   instalados pelo Homebrew (casks) entram também: um app aberto pode ser fechado para atualizar.
-3. **App Store** — pelo [mas](https://github.com/mas-cli/mas). Se ele faltar e houver Homebrew,
-   o macript instala o mas (macOS 14 ou mais novo).
-4. **Limpeza** — caches de apps com mais de 1 hora, logs com mais de 7 dias, temporários com
-   mais de 3 dias, downloads antigos do Homebrew, dados de compilação do Xcode, simuladores sem
-   sistema instalado, miniaturas do Quick Look e cache de DNS.
-5. **macOS**, por último. Se a atualização pede reinício, o Mac reinicia sozinho quando ela
-   estiver pronta. Um app com arquivo não salvo segura o reinício: nada se perde.
+On its own, in this order:
 
-Com pouco espaço livre (menos de 5 GB), a limpeza vem antes das atualizações.
+1. **Apple updates that don't need a restart:** Safari, XProtect, Command Line Tools.
+2. **Homebrew:** `brew update` and `brew upgrade`, if Homebrew is installed. Apps installed
+   with Homebrew (casks) are included, so an open app may be closed to update.
+3. **App Store:** through [mas](https://github.com/mas-cli/mas). If mas is missing and Homebrew is
+   there, macript installs it (macOS 14 or later).
+4. **Cleanup:** app caches older than 1 hour, logs older than 7 days, temporary files older than
+   3 days, old Homebrew downloads, Xcode build data, simulators with no runtime installed, Quick
+   Look thumbnails and the DNS cache.
+5. **macOS**, last. If the update needs a restart, the Mac restarts by itself once it is ready. An
+   app with unsaved work holds the restart, so nothing is lost.
 
-### O que ele nunca faz
+With little free space (under 5 GB), the cleanup runs before the updates.
 
-- Instalar uma versão nova do macOS (upgrade, por exemplo do 26 para o 27).
-- Esvaziar a Lixeira ou mexer em Documentos, Mesa, Downloads ou Fotos.
-- Apagar o cache de um app aberto, do iCloud ou das contas, ou o que algumas ferramentas
-  guardam em Caches sem ser cache: ambientes do Poetry, navegadores do Playwright, Cypress e
-  índices das IDEs da JetBrains.
-- Mudar ajustes do sistema, guardar a senha ou rodar duas vezes ao mesmo tempo.
+### What it never does
 
-## Como usar
+- Install a new major version of macOS (for example, 26 to 27).
+- Empty the Trash or touch Documents, Desktop, Downloads or Photos.
+- Clear the cache of an open app, iCloud or your accounts, or what some tools keep in Caches
+  that isn't really cache: Poetry environments, Playwright and Cypress browsers and JetBrains IDE
+  indexes.
+- Change system settings, store your password or run twice at the same time.
 
-1. Baixe o [`macript.zip` da versão mais nova](https://github.com/guilhermehenn/macript/releases/latest/download/macript.zip),
-   descompacte e arraste o `macript.command` para a Mesa.
-2. Dê dois cliques. Na primeira vez, o macOS bloqueia o arquivo porque ele veio da internet.
-   Libere em **Ajustes do Sistema › Privacidade e Segurança › Abrir Mesmo Assim**, ou no Terminal:
+## Get started
+
+1. Download [`macript.zip`](https://github.com/guilhermehenn/macript/releases/latest/download/macript.zip),
+   unzip it and drag `macript.command` to your Desktop.
+2. Double-click it. The first time, macOS blocks the file because it came from the internet. Allow
+   it in **System Settings › Privacy & Security › Open Anyway**, or in Terminal:
 
    ```sh
    xattr -d com.apple.quarantine ~/Desktop/macript.command
    ```
 
-3. Digite a senha do Mac quando ele pedir. Daí em diante é tudo automático.
+3. Type your Mac password at the **Senha do Mac** prompt (nothing shows as you type). From then
+   on, everything is automatic.
 
-Pelo Terminal, sem o bloqueio da primeira vez (arquivos baixados com `curl` não ganham a
-quarentena):
+From Terminal, without the first-time block (files downloaded with `curl` are not quarantined):
 
 ```sh
 curl -fsSLO https://github.com/guilhermehenn/macript/releases/latest/download/macript.zip
 unzip macript.zip && bash macript/macript.command
 ```
 
-Opções, no Terminal:
+Options, in Terminal (the names are in Portuguese):
 
-| Opção | O que faz |
+| Option | What it does |
 | --- | --- |
-| `--diagnostico` | Mostra o que há para atualizar e limpar, sem mudar nada |
-| `--sem-reiniciar` | Deixa de fora a atualização do macOS que reinicia o Mac |
-| `--detalhes` | Mostra a saída completa dos comandos (ela sempre vai para o log) |
-| `--sem-cor` | Sem cores |
-| `--ajuda` | Ajuda completa |
+| `--diagnostico` | Shows what there is to update and clean up, without changing anything |
+| `--sem-reiniciar` | Leaves out the macOS update that restarts the Mac |
+| `--detalhes` | Shows the full output of each command (it always goes to the log) |
+| `--sem-cor` | No colors |
+| `--versao` | Shows the version |
+| `--ajuda` | Full help |
 
-### Antes de rodar, confira
+### Check it before you run it
 
-O macript pede a senha de administrador. Antes de dar dois cliques num script baixado da
-internet, vale ler o arquivo (é texto) e conferir o SHA-256 com o `SHA256SUMS.txt` da
-[página da versão](https://github.com/guilhermehenn/macript/releases/latest):
+macript asks for the administrator password. Before you double-click a script from the internet,
+it's worth reading the file (it's plain text) and checking its SHA-256 against `SHA256SUMS.txt`
+on the [release page](https://github.com/guilhermehenn/macript/releases/latest):
 
 ```sh
 shasum -a 256 macript.zip
 ```
 
-## Como fica no terminal
+Each release zip also has a signed build provenance attestation. With the
+[GitHub CLI](https://cli.github.com/):
 
-<img alt="O macript no Terminal: senha, verificação, plano e as primeiras etapas" src="docs/assets/terminal.png" width="720">
+```sh
+gh attestation verify macript.zip --repo guilhermehenn/macript
+```
 
-<sub>Tela de uma execução na bancada de testes, com os comandos do macOS simulados.</sub>
+## What it looks like
 
-## Segurança e privacidade
+<img alt="macript in Terminal: password, checks, plan and the first steps" src="docs/assets/terminal.png" width="720">
 
-- A senha fica só na memória enquanto o macript roda. Ela vai para o `sudo` por um cano, sem
-  passar por arquivo nem aparecer na lista de processos, e some no fim. Com `bash -x`, o
-  rastreamento é desligado para não mostrá-la.
-- O `sudo` é encerrado no fim (`sudo -k`), em qualquer saída, inclusive Ctrl+C.
-- Instalações têm limite de tempo: um `softwareupdate` travado não deixa o Mac acordado e o
-  `sudo` aberto para sempre.
-- O Mac não dorme enquanto o macript roda, mas a tela apaga e bloqueia normalmente.
-- Os logs ficam só no seu Mac, em `~/Library/Logs/macript` (os 10 mais recentes). O nome da sua
-  conta aparece nos caminhos: confira antes de anexar um log num pedido de ajuda.
+<sub>A run on the test bench, with the macOS commands simulated.</sub>
 
-Encontrou uma falha de segurança? Veja [SECURITY.md](SECURITY.md).
+## Security and privacy
 
-## Requisitos
+- The password stays in memory only while macript runs. It reaches `sudo` through a pipe, never
+  through a file or the process list, and it is gone at the end. Under `bash -x`, tracing is
+  turned off so it doesn't show.
+- `sudo` is closed at the end (`sudo -k`), however macript exits, Ctrl+C included.
+- Installs have a time limit: a stuck `softwareupdate` can't keep the Mac awake and `sudo` open
+  forever.
+- The Mac doesn't sleep while macript runs, but the display still turns off and locks as usual.
+- Logs stay on your Mac, in `~/Library/Logs/macript` (the 10 most recent). Your account name
+  shows up in the paths: check before attaching a log to a request for help.
 
-- macOS 12 ou mais novo, Apple Silicon ou Intel.
-- App Store pelo mas: macOS 13 ou mais novo (para o macript instalar o mas: macOS 14).
-- Homebrew é opcional.
+## Requirements
 
-## Perguntas frequentes
+- macOS 12 or later, Apple silicon or Intel.
+- App Store through mas: macOS 13 or later (macOS 14 for macript to install mas).
+- Homebrew is optional.
 
-**Liberou espaço, mas o "Espaço livre" quase não mudou.** Com cópias locais do Time Machine, o
-macOS pode segurar o espaço dos arquivos apagados por um tempo e mostrá-lo como "purgável". Ele
-volta sozinho quando o sistema precisa.
+## FAQ
 
-**Posso rodar sem a senha?** Pode: deixe a pergunta em branco. O macript atualiza o Homebrew e
-faz a limpeza; o macOS e a App Store ficam para depois.
+**It freed up space, but "Available" barely changed.** With local Time Machine snapshots, macOS
+can hold on to the space of deleted files for a while and show it as "purgeable". It comes back
+on its own when the system needs it.
 
-**E se eu fechar a janela no meio?** O macript encerra o que estava rodando e não deixa nada
-pela metade que uma nova execução não acerte.
+**Can I run it without the password?** Yes: leave the prompt empty. macript updates Homebrew and
+does the cleanup; macOS and the App Store are left for later.
 
-**Ele atualiza para a próxima versão do macOS?** Não. Só atualizações da versão instalada.
+**What if I close the window halfway?** macript stops what was running and leaves nothing half
+done that the next run won't fix.
 
-## Desenvolvimento
+**Does it upgrade to the next major version of macOS?** No. Only updates for the version you have.
 
-O macript segue um padrão de scripts de terminal (banner, plano, etapas numeradas, resumo e
-caixa final; todo aviso diz o que fazer), roda no bash 3.2 do macOS e passa no ShellCheck.
-A bancada em [`tests/`](tests/) roda o script de verdade, num terminal de verdade, com os
-comandos do macOS simulados: 58 cenários normais e caóticos (Ctrl+C, janela fechada, disco
-cheio, proxy, senha errada, comandos que travam). O CI roda a bancada no Linux e o
-`--diagnostico` no macOS 15 e 26. Veja [CONTRIBUTING.md](CONTRIBUTING.md).
+**Will it speak English?** Not yet: the interface is in Brazilian Portuguese. The steps follow the
+order above, and every warning says what to do next.
 
-## Licença e marcas
+## Help
 
-[MIT](LICENSE) © 2026 Guilherme Henn.
+Found a problem or have an idea? [Open an issue](https://github.com/guilhermehenn/macript/issues/new/choose)
+(the forms are in English and Portuguese). For a problem, include:
 
-O macript não é afiliado à Apple Inc. Mac, macOS, App Store e Xcode são marcas da Apple Inc.,
-registradas nos EUA e em outros países.
+- The macript version (`bash ~/Desktop/macript.command --versao`) and the macOS version.
+- Apple silicon or Intel.
+- What showed on the screen, and in which step.
+- The part of the latest log in `~/Library/Logs/macript` for the step that failed.
+
+**Never paste your password.** macript doesn't write it to the log.
+
+**Found a security issue?** Please don't open a public issue: follow the
+[security policy](SECURITY.md) and use **Report a vulnerability**, which only the maintainer sees.
+
+## For developers
+
+macript follows a standard for terminal scripts (banner, plan, numbered steps, summary and a final
+box; every warning says what to do), runs on the macOS bash 3.2 and passes ShellCheck. The test
+bench in [`tests/`](tests/) (in Portuguese) runs the real script in a real terminal with the macOS
+commands simulated: 58 normal and chaos scenarios (Ctrl+C, closed window, full disk, proxy, wrong
+password, hanging commands). CI runs the bench on Linux and `--diagnostico` on macOS 15 and 26.
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md).
+
+## License and trademarks
+
+[MIT](LICENSE) · © 2026 [Guilherme Henn](https://github.com/guilhermehenn), who maintains macript.
+
+macript is not affiliated with Apple Inc. Mac, macOS, App Store and Xcode are trademarks of Apple
+Inc., registered in the U.S. and other countries.

@@ -1,16 +1,16 @@
-name: Algo deu errado
-description: O macript falhou, travou ou fez algo diferente do esperado.
-labels: ["erro"]
+name: Problem / Problema
+description: macript failed, hung or did something unexpected. / O macript falhou, travou ou fez algo diferente do esperado.
+labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Obrigado por avisar. Com estas informações dá para reproduzir o problema.
-        **Nunca cole a sua senha.** O macript não grava a senha no log.
+        Thanks for reporting! With this information the problem can be reproduced. **Never paste your password.** macript doesn't write it to the log.
+        Obrigado por avisar! Com estas informações dá para reproduzir o problema. **Nunca cole a sua senha.** O macript não grava a senha no log.
   - type: input
     id: versao
     attributes:
-      label: Versão do macript
+      label: macript version / Versão do macript
       description: "bash ~/Desktop/macript.command --versao"
       placeholder: "macript 1.0.1"
     validations:
@@ -18,44 +18,44 @@ body:
   - type: input
     id: macos
     attributes:
-      label: Versão do macOS
-      description: "Menu Apple › Sobre Este Mac"
+      label: macOS version / Versão do macOS
+      description: "Apple menu › About This Mac / Menu Apple › Sobre Este Mac"
       placeholder: "macOS Tahoe 26.2"
     validations:
       required: true
   - type: dropdown
     id: chip
     attributes:
-      label: Processador
+      label: Processor / Processador
       options:
-        - Apple Silicon (M1 ou mais novo)
+        - Apple silicon (M1 or later / M1 ou mais novo)
         - Intel
     validations:
       required: true
   - type: textarea
     id: aconteceu
     attributes:
-      label: O que aconteceu
-      description: O que apareceu na tela e em que etapa.
+      label: What happened / O que aconteceu
+      description: What showed on the screen, and in which step. / O que apareceu na tela e em que etapa.
     validations:
       required: true
   - type: textarea
     id: esperado
     attributes:
-      label: O que você esperava
+      label: What you expected / O que você esperava
   - type: textarea
     id: log
     attributes:
-      label: Trecho do log
+      label: Log excerpt / Trecho do log
       description: |
-        Em ~/Library/Logs/macript, o arquivo mais recente. Cole só o trecho da etapa que falhou.
-        O nome da sua conta aparece nos caminhos: troque por "usuario" se preferir.
+        The latest file in ~/Library/Logs/macript. Paste only the part for the step that failed. Your account name shows up in the paths: replace it with "user" if you prefer.
+        O arquivo mais recente em ~/Library/Logs/macript. Cole só o trecho da etapa que falhou. O nome da sua conta aparece nos caminhos: troque por "usuario" se preferir.
       render: shell
   - type: checkboxes
     id: confere
     attributes:
-      label: Antes de enviar
+      label: Before sending / Antes de enviar
       options:
-        - label: Rodei com --diagnostico e o problema aparece lá também (ou não se aplica).
-        - label: O trecho do log não tem nada que eu prefira manter privado.
+        - label: I ran it with --diagnostico and the problem shows there too (or it doesn't apply). / Rodei com --diagnostico e o problema aparece lá também (ou não se aplica).
+        - label: The log excerpt has nothing I'd rather keep private. / O trecho do log não tem nada que eu prefira manter privado.
           required: true

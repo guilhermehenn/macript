@@ -1,21 +1,21 @@
-name: Ideia
-description: Algo que o macript poderia fazer, ou fazer melhor.
-labels: ["ideia"]
+name: Idea / Ideia
+description: Something macript could do, or do better. / Algo que o macript poderia fazer, ou fazer melhor.
+labels: ["enhancement"]
 body:
   - type: textarea
     id: problema
     attributes:
-      label: Que problema isso resolve
-      description: 'Conte a situação, não a solução. Por exemplo, "meu Mac fica sem espaço por causa de X".'
+      label: What problem does it solve? / Que problema isso resolve?
+      description: 'Describe the situation, not the solution. For example, "my Mac runs out of space because of X". / Conte a situação, não a solução. Por exemplo, "meu Mac fica sem espaço por causa de X".'
     validations:
       required: true
   - type: textarea
     id: proposta
     attributes:
-      label: Como você imagina
-      description: "Lembre que o macript faz uma pergunta só (a senha). Comportamento novo entra como padrão seguro ou como opção."
+      label: How do you picture it? / Como você imagina?
+      description: "macript asks one question only (the password). New behavior comes in as a safe default or as an option. / O macript faz uma pergunta só (a senha). Comportamento novo entra como padrão seguro ou como opção."
   - type: textarea
     id: riscos
     attributes:
-      label: O que pode dar errado
-      description: "Arquivos que poderiam ser apagados, apps que poderiam fechar, etc."
+      label: What could go wrong? / O que pode dar errado?
+      description: "Files that could be deleted, apps that could close, etc. / Arquivos que poderiam ser apagados, apps que poderiam fechar etc."
