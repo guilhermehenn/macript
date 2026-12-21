@@ -50,7 +50,7 @@ jobs:
         run: sudo python3 tests/run_tests.py macript.command ci
       - name: Telas e logs dos cenários
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: bancada
           path: tests/out/
