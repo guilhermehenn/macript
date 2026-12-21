@@ -1,0 +1,21 @@
+name: Ideia
+description: Algo que o macript poderia fazer, ou fazer melhor.
+labels: ["ideia"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Que problema isso resolve
+      description: 'Conte a situação, não a solução. Por exemplo, "meu Mac fica sem espaço por causa de X".'
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Como você imagina
+      description: "Lembre que o macript faz uma pergunta só (a senha). Comportamento novo entra como padrão seguro ou como opção."
+  - type: textarea
+    id: riscos
+    attributes:
+      label: O que pode dar errado
+      description: "Arquivos que poderiam ser apagados, apps que poderiam fechar, etc."

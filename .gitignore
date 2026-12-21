@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+._*
+__MACOSX/
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Bancada de testes e pacotes
+tests/out/
+dist/
+__pycache__/
+*.pyc

@@ -1,0 +1,14 @@
+# Tudo o que é texto vai para o repositório com LF. No Windows, o Git troca por CRLF na hora
+# de baixar só se for configurado para isso; estas regras impedem que o script chegue ao Mac
+# como "/bin/bash^M: bad interpreter".
+* text=auto eol=lf
+*.command text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.svg text eol=lf
+*.png binary
+*.ttf binary
+*.zip binary

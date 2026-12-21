@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  arquivo:
+    name: Arquivo e ShellCheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: LF, sem BOM e com bit de execução
+        run: |
+          if grep -q $'\r' macript.command; then echo "::error::macript.command tem CRLF"; exit 1; fi
+          if [ "$(head -c3 macript.command | od -An -tx1 | tr -d ' ')" = "efbbbf" ]; then echo "::error::macript.command tem BOM"; exit 1; fi
+          if [ "$(git ls-files -s macript.command | cut -c1-6)" != "100755" ]; then echo "::error::macript.command sem bit de execução (git update-index --chmod=+x macript.command)"; exit 1; fi
+      - name: Versão igual no script, no LEIA-ME e no CHANGELOG
+        run: |
+          v="$(sed -n 's/^MACRIPT_VERSION="\(.*\)"$/\1/p' macript.command)"
+          head -1 LEIA-ME.txt | grep -q "^macript $v " || { echo "::error::LEIA-ME.txt não está na versão $v"; exit 1; }
+          grep -q "^## \[$v\]" CHANGELOG.md || { echo "::error::CHANGELOG.md sem a versão $v"; exit 1; }
+      - name: ShellCheck
+        # SC2034: variáveis da biblioteca ui.sh que o macript não usa (C_BLUE, C_MAGENTA, UI_CHOICE).
+        run: shellcheck -s bash -S warning -e SC2034 macript.command
+
+  bancada:
+    name: Bancada (58 cenários, Linux)
+    needs: arquivo
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependências
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q original-awk
+          sudo python3 -m pip install --break-system-packages -q pexpect pyte
+      - name: Cenários normais e caóticos
+        run: sudo python3 tests/run_tests.py macript.command ci
+      - name: Telas e logs dos cenários
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bancada
+          path: tests/out/
+          retention-days: 14
+
+  macos:
+    name: macOS ${{ matrix.os }}
+    needs: arquivo
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26, macos-26-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: bash do sistema (3.2)
+        run: |
+          /bin/bash --version | head -1
+          /bin/bash -n macript.command
+      - name: Opções e códigos de saída
+        run: |
+          /bin/bash macript.command --ajuda >/dev/null
+          /bin/bash macript.command --versao
+          set +e
+          /bin/bash macript.command --opcao-que-nao-existe 2>/dev/null
+          test $? -eq 2
+      - name: Diagnóstico de verdade (não muda nada)
+        run: /bin/bash macript.command --diagnostico --sem-cor

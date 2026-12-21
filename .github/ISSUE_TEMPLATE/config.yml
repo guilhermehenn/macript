@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Falha de segurança
+    url: https://github.com/guilhermehenn/macript/security/advisories/new
+    about: Avise em particular. Falha de segurança não vai em issue pública.

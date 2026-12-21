@@ -1,0 +1,49 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  publicar:
+    name: Publicar a versão
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: A tag bate com a versão do script e do LEIA-ME
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          grep -q "^MACRIPT_VERSION=\"$v\"$" macript.command || { echo "::error::MACRIPT_VERSION não é $v"; exit 1; }
+          head -1 LEIA-ME.txt | grep -q "^macript $v " || { echo "::error::LEIA-ME.txt não é $v"; exit 1; }
+      - name: Pacote para quem usa (só o script, o LEIA-ME e a licença)
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          mkdir -p dist/macript
+          cp macript.command LEIA-ME.txt LICENSE dist/macript/
+          chmod 755 dist/macript/macript.command
+          # Duas cópias iguais: a com versão (para o Homebrew e para quem guarda) e a macript.zip,
+          # para o link fixo do README (releases/latest/download/macript.zip).
+          (cd dist && zip -q -r -X "macript-$v.zip" macript && cp "macript-$v.zip" macript.zip && sha256sum "macript-$v.zip" macript.zip > SHA256SUMS.txt)
+          cat dist/SHA256SUMS.txt
+      - name: Atestado de origem do pacote
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/macript*.zip
+      - name: Notas da versão (do CHANGELOG)
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          awk -v v="$v" '$0 ~ "^## \\[" v "\\]" { on = 1; next } on && /^## \[/ { exit } on' CHANGELOG.md > dist/notas.md
+          printf '\n---\nConfira o pacote: `shasum -a 256 macript-%s.zip` deve dar o valor de SHA256SUMS.txt.\n' "$v" >> dist/notas.md
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" "dist/macript-$v.zip" dist/macript.zip dist/SHA256SUMS.txt \
+            --title "macript $v" --notes-file dist/notas.md --verify-tag

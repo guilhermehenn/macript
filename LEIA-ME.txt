@@ -1,0 +1,77 @@
+macript 1.0.1 · manutenção do Mac em um clique
+================================================
+
+O que ele faz, sozinho e nesta ordem:
+
+  1. Atualizações da Apple que não reiniciam (Safari, XProtect, Command Line Tools).
+  2. Programas do Homebrew (se o Homebrew estiver instalado). Isso inclui os apps
+     instalados pelo Homebrew (casks): um app aberto pode ser fechado para atualizar.
+  3. Apps da App Store (pelo mas; se faltar e houver Homebrew, ele instala o mas,
+     no macOS 14 ou mais novo).
+  4. Limpeza: caches de apps com mais de 1 hora, logs com mais de 7 dias,
+     temporários com mais de 3 dias, downloads antigos do Homebrew, dados de
+     compilação do Xcode, simuladores do Xcode sem sistema instalado, miniaturas
+     do Quick Look e cache de DNS.
+     Ficam de fora: os caches dos apps abertos, do iCloud e das contas, e o que
+     algumas ferramentas guardam em Caches sem ser cache (ambientes do Poetry,
+     navegadores do Playwright, Cypress e índices das IDEs da JetBrains).
+  5. Atualização do macOS, por último. Se ela pede reinício, o Mac reinicia
+     sozinho quando estiver pronta, e a janela do macript fecha sem esperar
+     Enter. Um app com arquivo não salvo segura o reinício: nada se perde.
+
+Com pouco espaço livre (menos de 5 GB), a limpeza vem antes das atualizações.
+
+A única pergunta é a senha do Mac, logo no começo. O macOS não instala as
+atualizações dele sem ela. Depois disso, pode sair de perto: o Mac não dorme,
+mas a tela apaga e bloqueia normalmente. A senha fica só na memória enquanto o
+macript roda e não é gravada em lugar nenhum.
+
+O que ele nunca faz:
+  - instalar uma versão nova do macOS (upgrade, por exemplo do 26 para o 27);
+  - esvaziar a Lixeira ou mexer em Documentos, Mesa, Downloads ou Fotos;
+  - mudar ajustes do sistema;
+  - rodar duas vezes ao mesmo tempo.
+
+
+Primeira vez (só uma vez)
+-------------------------
+
+1. Descompacte o macript.zip e arraste o macript.command para a Mesa.
+
+2. Dê dois cliques. Como o arquivo veio da internet, o macOS bloqueia na primeira
+   vez. Para liberar, faça UMA destas opções:
+
+   a) Ajustes do Sistema › Privacidade e Segurança › role até o fim ›
+      "Abrir Mesmo Assim" ao lado de macript.command › confirme.
+
+   b) Ou, no Terminal, cole e tecle Enter:
+        xattr -d com.apple.quarantine ~/Desktop/macript.command
+
+   Se aparecer "permissão negada", cole também:
+        chmod +x ~/Desktop/macript.command
+
+3. Se o macOS perguntar se o Terminal pode acessar a Mesa, permita.
+
+Daí em diante: dois cliques e pronto.
+
+
+Opções (no Terminal)
+--------------------
+
+  bash ~/Desktop/macript.command --diagnostico     mostra o que há para fazer, sem mudar nada
+  bash ~/Desktop/macript.command --sem-reiniciar   deixa de fora o macOS que reinicia o Mac
+  bash ~/Desktop/macript.command --detalhes        mostra a saída completa dos comandos
+  bash ~/Desktop/macript.command --ajuda           ajuda completa
+
+
+Logs
+----
+
+Cada execução grava um log em ~/Library/Logs/macript (ficam os 10 mais recentes).
+Se algo der errado, a tela diz o que fazer e o log tem o detalhe. Com o disco
+quase cheio, o macript segue sem log. Antes de anexar um log num pedido de ajuda,
+confira se ele não mostra nada que você prefira manter privado (o nome da sua
+conta aparece nos caminhos).
+
+Requisitos: macOS 12 ou mais novo, Apple Silicon ou Intel. Para a App Store pelo
+mas: macOS 13 ou mais novo (para o macript instalar o mas: macOS 14).
